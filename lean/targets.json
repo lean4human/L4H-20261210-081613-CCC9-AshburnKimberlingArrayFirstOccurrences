@@ -24,6 +24,30 @@
           "value": "该公式确定每种出现次数对应的最小正整数，并给出它在卢卡斯数列中的确切下标。"
         }
       },
+      "review": {
+        "boundary_cases": "At v = 2 the threshold is L_3 = 4. Row and entry index zero are excluded from occurrence counting and the smaller-value comparison, respectively. N = 1 is included in that comparison.",
+        "correspondence": {
+          "conclusion": "The proposed Lucas number has count v, and every positive integer strictly smaller has a different count.",
+          "correspondence": "The least-value formula in the source is equivalent to the conjunction of exact attainment and strict smaller-value exclusion in the frozen target.",
+          "definitions": "Section 1 defines the golden ratio, the array and its count. Section 2 gives the Lucas formula. Lean uses natural floors, a finite row interval and an equivalent Fibonacci formula for Lucas numbers.",
+          "hypotheses": "Row indices, multipliers and entries are positive integers. The count parameter v is an integer at least two. No extra restriction on positive N is imposed in the minimality comparison.",
+          "reviewer": "site-review-84Q0QvCNaJ8bdt1_CoawqFs3jtDuLC9jAzIulN_6c8Q",
+          "scope": "This is Conjecture 15 in full. Proposition 10 of v1 proves attainment. The paper leaves general minimality open and confirms it through v = 10.",
+          "source_statement": "Alex Ashburn, arXiv:2610.05776v1, §5, Conjecture 15, printed and PDF p. 7, gives the least positive integer with count v for every v ≥ 2."
+        },
+        "dependencies": "The frozen target imports Mathlib for the golden ratio, floor, Fibonacci numbers and finsets. The wrapper cites the pinned TrureTuring proof of the same claim.",
+        "domains": "The relevant integer ranges have natural-number representatives. The row predicate uses positive natural k and real multiplication and exponentiation. The index 4v−5 is at least 3.",
+        "evidence": {
+          "audit_sha256": "3a63c641b239af2221cfd13567455878ca57433aefd5603d7ea46470917f1b6e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d608c0ce8df052af0111e6258844e39a78d79b7fa86749e80fe3c682eee5c3b6"
+        },
+        "nonvacuity": "The v = 2 instance is admissible. For every admissible v, Proposition 10 supplies a positive entry that occurs in exactly v rows.",
+        "preparer": "site-publication-4c674132dd609f750e996f8c97e0c94961c9accc",
+        "reviewer": "site-review-84Q0QvCNaJ8bdt1_CoawqFs3jtDuLC9jAzIulN_6c8Q",
+        "source_sha256": "8447e54f5c22e1478b7ac2a1e88751fca8366689e58ba026f49cabb7f9909220",
+        "target_digest": "eb1fa74d4980964f345c51925c5b1acb663449464e68d91a9d977de2e8b6e42d"
+      },
       "source": {
         "authors": [
           "Alex Ashburn"
@@ -34,7 +58,7 @@
         "revision": "4c674132dd609f750e996f8c97e0c94961c9accc",
         "sha256": "8447e54f5c22e1478b7ac2a1e88751fca8366689e58ba026f49cabb7f9909220"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb1fa74d4980964f345c51925c5b1acb663449464e68d91a9d977de2e8b6e42d"
     }
   }
