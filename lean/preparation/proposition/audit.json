@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Row one and multiplier one are in range. The floor of their product is 1, since the golden ratio lies between 1 and 2.",
+      "clause": "golden-ratio-and-rows",
+      "conclusion": "The existential floor equality characterizes N belonging to the i-th row of the specified Kimberling array.",
+      "definitions": "Section 1 uses the golden ratio (1 + √5)/2. The Lean row is a set of natural floors of the real product k times its i-th power.",
+      "dependencies": "Mathlib supplies the golden ratio, real powers and natural floor. The products under the floor are positive in every counted row.",
+      "hypotheses": "The row predicate requires 1 ≤ k. The occurrence count enforces 1 ≤ i, as required by the source array.",
+      "nonvacuity": "The choice i = k = 1 yields an actual positive entry, so the membership predicate has a positive witness.",
+      "quantifiers": "For each positive natural index i and each candidate entry N, row membership is witnessed by some positive natural multiplier k.",
+      "scope_and_credit": "Ashburn §1 attributes the array to Kimberling’s A128440. Its definition is used for the Conjecture 15 target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 1, the interval is the singleton containing row one. Section 4 identifies M(1) with that singleton.",
+      "clause": "row-count",
+      "conclusion": "The filtered cardinality is exactly the number of rows that contain N, the definition of a(N) in §1 and §4.",
+      "definitions": "The cardinality is taken after filtering the set of row indices. Each row contributes once if its entry set contains N.",
+      "dependencies": "The filtered interval implements the paper count using the row-index bound and finite-set cardinality in Mathlib.",
+      "hypotheses": "The source takes N ≥ 1. Both target conclusions use positive inputs, and the counted row indices start at 1.",
+      "nonvacuity": "The first two rows partition the positive integers by Beatty’s theorem, so every positive N occurs in at least one row.",
+      "quantifiers": "For each positive integer N, the count ranges over all positive row indices and tests the same membership predicate at N.",
+      "scope_and_credit": "Ashburn §1 credits Kimberling’s A358359 with the occurrence count. Its values enter both conclusions of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are eligible. For N = 1, row one must be included at the shared lower and upper endpoint.",
+      "clause": "finite-row-bound",
+      "conclusion": "Every positive row that contains N survives the restriction to the finite interval, so the restriction preserves the cardinality.",
+      "definitions": "Lean uses the inclusive natural interval Finset.Icc 1 N and filters it by the paper’s row membership predicate.",
+      "dependencies": "The fixed TrureTuring file proves golden_pow_ge_index and row_index_le at lines 49–66. The paper also shows finiteness in §2–3.",
+      "hypotheses": "Positive k and the inequality i ≤ φ^i imply i ≤ kφ^i. Integer flooring gives i ≤ N for a row containing N.",
+      "nonvacuity": "The interval has at least one index when N ≥ 1, and the row definition gives an actual member at i = N = 1.",
+      "quantifiers": "The upper bound applies to every positive row i that contains the fixed entry N, for every positive N.",
+      "scope_and_credit": "The finite interval represents the original count and introduces no condition on which positive N the conjecture covers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "F_0 + F_2 gives L_1 = 1 and F_1 + F_3 gives L_2 = 3, which equals L_1 + L_0 at the first recurrence step.",
+      "clause": "lucas-sequence",
+      "conclusion": "The function used as the argument of the occurrence count therefore yields the Lucas number in Ashburn’s formula.",
+      "definitions": "Lean sets lucas 0 = 2 and lucas (n+1) = F_n + F_(n+2). These values have initial values 2 and 1 and the Lucas recurrence.",
+      "dependencies": "The Fibonacci recurrence identifies the target sequence with the source sequence. The pinned lucas_zero and lucas_succ identify it with the upstream definition.",
+      "hypotheses": "The initial values determine the recurrence uniquely on the nonnegative integers. The target takes 2 ≤ v so 4v−5 is at least 3.",
+      "nonvacuity": "The initial values define an actual sequence and the first admitted count v = 2 uses the positive number L_3 = 4.",
+      "quantifiers": "The Lucas sequence is indexed by all natural n, with the recurrence holding for every n ≥ 0 in the manuscript.",
+      "scope_and_credit": "The initials appear in Ashburn §1 and the Lucas formula in §2 equation (2). The Fibonacci expression is the Lean representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At v = 2 the index is 3 and L_3 = 4. The source’s Proposition 10 covers this case and every larger v.",
+      "clause": "attainment-and-count-domain",
+      "conclusion": "The first Lean conjunct states a(L_(4v−5)) = v, giving an attaining member for the least-value proposition.",
+      "definitions": "The candidate is the Lucas number of index 4v−5 and occurrences is the exact number of positive rows containing it.",
+      "dependencies": "The attainment equality uses the fixed row count and Lucas sequence. The upstream result gives the equality for the same v and bound.",
+      "hypotheses": "The count restriction v ≥ 2 guarantees a positive odd Lucas index of at least 3. Natural subtraction agrees with the integer index here.",
+      "nonvacuity": "Proposition 10 provides an exact attainment witness for every admissible count. The least-value assertion refers to a populated class.",
+      "quantifiers": "The outer binder universally quantifies v over naturals satisfying 2 ≤ v, equivalent to the manuscript’s integer range.",
+      "scope_and_credit": "Ashburn proves attainment in Proposition 10, p. 4. Conjecture 15 names the least value, and the pinned result establishes both conjuncts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smaller range includes N = 1 and ends before equality with the candidate. The index starts at 3, with L_3 = 4.",
+      "clause": "minimality",
+      "conclusion": "Given attainment, the exclusion of every smaller positive N with this count is precisely the assertion that the candidate is least.",
+      "definitions": "The count and threshold in this clause are the same as in attainment. The symbol ≠ excludes exactly the equality a(N) = v.",
+      "dependencies": "The fixed TrureTuring result derives exclusion from its occurrence_lower_bound. The target records the exact-count exclusion stated by the source.",
+      "hypotheses": "Both lower positivity and the strict upper bound appear as separate hypotheses in Lean and as a chained inequality in the manuscript.",
+      "nonvacuity": "The hypothesis 2 ≤ v admits v = 2, and that instance has both a positive attaining candidate and smaller positive entries.",
+      "quantifiers": "For each v in the outer range, Lean universally quantifies N over naturals with 1 ≤ N and N strictly below the candidate.",
+      "scope_and_credit": "Ashburn leaves this general minimality open in v1 §5, p. 7. Table 1 and the range v ≤ 10 are finite checks. The pinned result supplies the universal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d608c0ce8df052af0111e6258844e39a78d79b7fa86749e80fe3c682eee5c3b6",
+  "repository": "lean4human/L4H-20261210-081613-CCC9-AshburnKimberlingArrayFirstOccurrences",
+  "reviewer_operation": "site-review-84Q0QvCNaJ8bdt1_CoawqFs3jtDuLC9jAzIulN_6c8Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the array, exact row count and Lucas sequence from §§1–2, the attaining value from Proposition 10 and the full universal least-value assertion of Conjecture 15. The target explicitly requires both equality at the proposed Lucas number and inequality for every smaller positive entry. The finite row interval contains every positive row with the given entry and preserves the count. The early conjectures, the density proposition and later questions flagged by the archive have separate scopes.",
+  "source_digest": "8447e54f5c22e1478b7ac2a1e88751fca8366689e58ba026f49cabb7f9909220",
+  "target_id": "proposition"
+}
