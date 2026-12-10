@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\varphi=(1+\\sqrt{5})/2$. For each positive integer $i$, let\n$$\nR_i=\\{\\lfloor k\\varphi^i\\rfloor : k=1,2,3,\\dots\\}\n$$\nbe row $i$ of Kimberling’s array.",
+      "id": "golden-ratio-and-rows",
+      "lean_fragment": "def KimberlingFirstOccurrence.row (i : ℕ) : Set ℕ :=\n  {N | ∃ k : ℕ, 1 ≤ k ∧ N = ⌊(k : ℝ) * Real.goldenRatio ^ i⌋₊}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, let $a(N)$ be the number of rows $R_i$ that contain $N$.",
+      "id": "row-count",
+      "lean_fragment": "exact ((Finset.Icc 1 N).filter (fun i => N ∈ KimberlingFirstOccurrence.row i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lean, the count uses rows $1\\le i\\le N$, since every row containing $N$ satisfies this bound.",
+      "id": "finite-row-bound",
+      "lean_fragment": "noncomputable def KimberlingFirstOccurrence.occurrences (N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 N).filter (fun i => N ∈ KimberlingFirstOccurrence.row i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(L_n)_{n\\ge 0}$ be the Lucas sequence, with $L_0=2$, $L_1=1$ and $L_{n+2}=L_{n+1}+L_n$ for $n\\ge 0$.",
+      "id": "lucas-sequence",
+      "lean_fragment": "def KimberlingFirstOccurrence.lucas : ℕ → ℕ\n  | 0 => 2\n  | n + 1 => Nat.fib n + Nat.fib (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $v\\ge 2$, the least positive integer $N$ with $a(N)=v$ is $L_{4v-5}$. Equivalently, $a(L_{4v-5})=v$",
+      "id": "attainment-and-count-domain",
+      "lean_fragment": "  ∀ v : ℕ, 2 ≤ v →\n    KimberlingFirstOccurrence.occurrences (KimberlingFirstOccurrence.lucas (4 * v - 5)) = v ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $a(N)\\ne v$ for every integer $1\\le N<L_{4v-5}$.",
+      "id": "minimality",
+      "lean_fragment": "    ∀ N : ℕ, 1 ≤ N → N < KimberlingFirstOccurrence.lucas (4 * v - 5) →\n      KimberlingFirstOccurrence.occurrences N ≠ v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c674132dd609f750e996f8c97e0c94961c9accc",
+  "reading": {
+    "en": {
+      "contribution": "The target states exact attainment at the Lucas number of index 4v−5 and excludes all smaller positive entries with the same count for every v ≥ 2.",
+      "credit": "Clark Kimberling introduced the array and the count in OEIS A128440 and A358359. Alex Ashburn proved attainment in Proposition 10 and posed Conjecture 15. The pinned TrureTuring declaration proves the full target.",
+      "motivation": "The row-count sequence groups the positive integers by how many rows contain them. First occurrences identify the smallest member of each group with count at least two.",
+      "statement": "Let $\\varphi=(1+\\sqrt{5})/2$. For each positive integer $i$, let\n$$\nR_i=\\{\\lfloor k\\varphi^i\\rfloor : k=1,2,3,\\dots\\}\n$$\nbe row $i$ of Kimberling’s array. For each positive integer $N$, let $a(N)$ be the number of rows $R_i$ that contain $N$. Let $(L_n)_{n\\ge 0}$ be the Lucas sequence, with $L_0=2$, $L_1=1$ and $L_{n+2}=L_{n+1}+L_n$ for $n\\ge 0$.\n\nProve that for every integer $v\\ge 2$, the least positive integer $N$ with $a(N)=v$ is $L_{4v-5}$. Equivalently, $a(L_{4v-5})=v$, and $a(N)\\ne v$ for every integer $1\\le N<L_{4v-5}$.",
+      "title": "Ashburn’s Conjecture 15 on first occurrences in Kimberling’s array"
+    },
+    "zh": {
+      "contribution": "对每个整数 v ≥ 2，目标要求下标为 4v−5 的卢卡斯数恰好出现在 v 行，并排除所有更小的正整数恰好出现在 v 行。",
+      "credit": "克拉克·金伯林在 OEIS A128440 和 A358359 中引入该阵列和计数。亚历克斯·阿什伯恩在命题 10 证明达到性，并在猜想 15 提出最小性。TrureTuring 的固定 Lean 声明证明完整命题。",
+      "motivation": "按包含阵列元素的行数对正整数分类。首次出现问题要求确定每个出现次数至少为二的类别中最小的正整数。",
+      "statement": "令 $\\varphi=(1+\\sqrt{5})/2$。对每个正整数 $i$，令\n$$\nR_i=\\{\\lfloor k\\varphi^i\\rfloor : k=1,2,3,\\dots\\}\n$$\n为 Kimberling 阵列的第 $i$ 行。对每个正整数 $N$，记包含 $N$ 的行数为 $a(N)$。设 $(L_n)_{n\\ge 0}$ 为卢卡斯数列，其中 $L_0=2$、$L_1=1$，且对 $n\\ge 0$ 有 $L_{n+2}=L_{n+1}+L_n$。\n\n证明对每个整数 $v\\ge 2$，使 $a(N)=v$ 成立的最小正整数 $N$ 是 $L_{4v-5}$。等价地，$a(L_{4v-5})=v$，且对每个满足 $1\\le N<L_{4v-5}$ 的整数 $N$，均有 $a(N)\\ne v$。",
+      "title": "Ashburn 猜想 15（Kimberling 阵列中的首次出现）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081613-CCC9-AshburnKimberlingArrayFirstOccurrences",
+  "review_scope": {
+    "boundary_cases": "At v = 2 the threshold is L_3 = 4. Row and entry index zero are excluded from occurrence counting and the smaller-value comparison, respectively. N = 1 is included in that comparison.",
+    "correspondence": {
+      "conclusion": "The proposed Lucas number has count v, and every positive integer strictly smaller has a different count.",
+      "correspondence": "The least-value formula in the source is equivalent to the conjunction of exact attainment and strict smaller-value exclusion in the frozen target.",
+      "definitions": "Section 1 defines the golden ratio, the array and its count. Section 2 gives the Lucas formula. Lean uses natural floors, a finite row interval and an equivalent Fibonacci formula for Lucas numbers.",
+      "hypotheses": "Row indices, multipliers and entries are positive integers. The count parameter v is an integer at least two. No extra restriction on positive N is imposed in the minimality comparison.",
+      "reviewer": "site-review-84Q0QvCNaJ8bdt1_CoawqFs3jtDuLC9jAzIulN_6c8Q",
+      "scope": "This is Conjecture 15 in full. Proposition 10 of v1 proves attainment. The paper leaves general minimality open and confirms it through v = 10.",
+      "source_statement": "Alex Ashburn, arXiv:2610.05776v1, §5, Conjecture 15, printed and PDF p. 7, gives the least positive integer with count v for every v ≥ 2."
+    },
+    "dependencies": "The frozen target imports Mathlib for the golden ratio, floor, Fibonacci numbers and finsets. The wrapper cites the pinned TrureTuring proof of the same claim.",
+    "domains": "The relevant integer ranges have natural-number representatives. The row predicate uses positive natural k and real multiplication and exponentiation. The index 4v−5 is at least 3.",
+    "nonvacuity": "The v = 2 instance is admissible. For every admissible v, Proposition 10 supplies a positive entry that occurs in exactly v rows.",
+    "preparer": "site-publication-4c674132dd609f750e996f8c97e0c94961c9accc",
+    "reviewer": "site-review-84Q0QvCNaJ8bdt1_CoawqFs3jtDuLC9jAzIulN_6c8Q",
+    "source_sha256": "8447e54f5c22e1478b7ac2a1e88751fca8366689e58ba026f49cabb7f9909220",
+    "target_digest": "eb1fa74d4980964f345c51925c5b1acb663449464e68d91a9d977de2e8b6e42d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Ashburn"
+    ],
+    "locator": "arXiv:2610.05776v1, §5, Conjecture 15, printed and PDF p. 7.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling introduced the array and its occurrence count in OEIS A128440 and A358359, as credited in §1. Ashburn proves attainment in Proposition 10 and states minimality in Conjecture 15. The cited TrureTuring declaration proves both attainment and minimality.",
+    "revision": "4c674132dd609f750e996f8c97e0c94961c9accc",
+    "sha256": "8447e54f5c22e1478b7ac2a1e88751fca8366689e58ba026f49cabb7f9909220"
+  },
+  "source_digest": "8447e54f5c22e1478b7ac2a1e88751fca8366689e58ba026f49cabb7f9909220",
+  "sources": {
+    "README.md": {
+      "sha256": "8447e54f5c22e1478b7ac2a1e88751fca8366689e58ba026f49cabb7f9909220"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The entries in row i of Kimberling's array. -/\ndef KimberlingFirstOccurrence.row (i : ℕ) : Set ℕ :=\n  {N | ∃ k : ℕ, 1 ≤ k ∧ N = ⌊(k : ℝ) * Real.goldenRatio ^ i⌋₊}\n\n/-- The Lucas numbers with initial values 2 and 1. -/\ndef KimberlingFirstOccurrence.lucas : ℕ → ℕ\n  | 0 => 2\n  | n + 1 => Nat.fib n + Nat.fib (n + 2)\n\n/-- Each row containing N has index at most N. -/\nnoncomputable def KimberlingFirstOccurrence.occurrences (N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 N).filter (fun i => N ∈ KimberlingFirstOccurrence.row i)).card\n\n/-- Ashburn, arXiv:2610.05776v1, Conjecture 15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ v : ℕ, 2 ≤ v →\n    KimberlingFirstOccurrence.occurrences (KimberlingFirstOccurrence.lucas (4 * v - 5)) = v ∧\n    ∀ N : ℕ, 1 ≤ N → N < KimberlingFirstOccurrence.lucas (4 * v - 5) →\n      KimberlingFirstOccurrence.occurrences N ≠ v\n",
+    "state": "preparing",
+    "target_digest": "eb1fa74d4980964f345c51925c5b1acb663449464e68d91a9d977de2e8b6e42d"
+  },
+  "target_id": "proposition"
+}
